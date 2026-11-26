@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StudyLoop — study smarter with hybrid AI. Summaries, flashcards and quizzes that run on-device with Gemini Nano or in the cloud with Gemini, powered by Firebase AI Logic."
+    />
+    <title>StudyLoop — Hybrid AI Study Companion</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%236d5cff'/%3E%3Cpath d='M30 55a20 20 0 1 1 6 14' stroke='white' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M28 76l1-14 13 6z' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== Header ===== -->
+      <header class="site-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100" width="34" height="34">
+              <circle cx="50" cy="50" r="42" fill="#6d5cff" />
+              <path
+                d="M30 55a20 20 0 1 1 6 14"
+                stroke="#fff"
+                stroke-width="9"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path d="M28 76l1-14 13 6z" fill="#fff" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>StudyLoop</h1>
+            <p>Hybrid AI study companion</p>
+          </div>
+        </div>
+
+        <div class="header-status">
+          <div id="hybrid-pill" class="pill pill-unknown" title="On-device model status, as reported by the Firebase AI Logic SDK">
+            <span class="pill-dot"></span>
+            <span id="hybrid-pill-text">On-device: checking…</span>
+          </div>
+          <button id="warmup-btn" class="btn btn-ghost btn-small" hidden>
+            Prepare on-device model
+          </button>
+          <div id="firebase-pill" class="pill pill-unknown" title="Firebase connection status">
+            <span class="pill-dot"></span>
+            <span id="firebase-pill-text">Firebase: …</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Demo shell banner (only when config is placeholder) ===== -->
+      <div id="demo-banner" class="demo-banner" hidden>
+        <strong>Demo shell.</strong>
+        This build is running with a placeholder Firebase config, so AI generation
+        and the Library are paused. Paste your real Firebase web config into
+        <code>src/firebase-config.js</code> (see the README) and reload — every
+        feature below lights up. Nothing here is mocked: all AI calls go through
+        the real Firebase AI Logic SDK.
+      </div>
+
+      <main class="layout">
+        <!-- ===== Main column ===== -->
+        <section class="main-column">
+          <!-- Input panel -->
+          <div class="card input-card">
+            <div class="card-head">
+              <h2>Your study material</h2>
+              <div class="sample-actions">
+                <span class="sample-label">Try a sample:</span>
+                <button id="sample-short-btn" class="btn btn-chip">Short · Photosynthesis</button>
+                <button id="sample-long-btn" class="btn btn-chip">Long · The Internet</button>
+              </div>
+            </div>
+
+            <textarea
+              id="study-input"
+              rows="10"
+              placeholder="Paste or type your notes, a textbook excerpt, lecture transcript… StudyLoop will turn it into a summary, flashcards and a quiz."
+            ></textarea>
+
+            <div class="input-meta">
+              <span id="char-count">0 characters</span>
+              <span id="route-hint" class="route-hint"></span>
+            </div>
+
+            <!-- Mode toggle -->
+            <div class="mode-row">
+              <span class="mode-label">Inference mode</span>
+              <div class="segmented" role="radiogroup" aria-label="Inference mode">
+                <button class="seg-btn is-active" data-mode="auto" role="radio" aria-checked="true">
+                  Auto
+                </button>
+                <button class="seg-btn" data-mode="device" role="radio" aria-checked="false">
+                  On-device
+                </button>
+                <button class="seg-btn" data-mode="cloud" role="radio" aria-checked="false">
+                  Cloud
+                </button>
+              </div>
+              <p id="mode-help" class="mode-help"></p>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-row">
+              <button id="summarize-btn" class="btn btn-primary">✦ Summarize</button>
+              <button id="flashcards-btn" class="btn btn-primary">🗂 Make Flashcards</button>
+              <button id="quiz-btn" class="btn btn-primary">✎ Quiz Me</button>
+            </div>
+            <p id="busy-line" class="busy-line" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="busy-text">Thinking…</span>
+            </p>
+            <p id="error-line" class="error-line" hidden></p>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="results">
+            <div id="empty-state" class="card empty-state">
+              <div class="empty-icon" aria-hidden="true">↻</div>
+              <h3>Nothing here yet</h3>
+              <p>
+                Add some study material above and pick an action. Every result shows a
+                <strong>route badge</strong> telling you exactly where the AI ran —
+                on this device with Gemini Nano, or in the cloud with Gemini.
+              </p>
+            </div>
+
+            <!-- Summary view -->
+            <article id="summary-view" class="card result-card" hidden>
+              <div class="result-head">
+                <h3>Summary</h3>
+                <span class="route-badge" data-route-badge></span>
+              </div>
+              <p class="tldr"><span class="tldr-label">TL;DR</span> <span id="summary-tldr"></span></p>
+              <p id="summary-body" class="summary-body"></p>
+              <h4>Key points</h4>
+              <ul id="summary-points" class="key-points"></ul>
+            </article>
+
+            <!-- Flashcards view -->
+            <article id="flashcards-view" class="card result-card" hidden>
+              <div class="result-head">
+                <h3>Flashcards</h3>
+                <span class="route-badge" data-route-badge></span>
+              </div>
+              <div class="flash-tools">
+                <span id="flash-count"></span>
+                <div>
+                  <button id="flash-shuffle" class="btn btn-ghost btn-small">Shuffle</button>
+                  <button id="flash-flip-all" class="btn btn-ghost btn-small">Flip all</button>
+                </div>
+              </div>
+              <div id="flash-grid" class="flash-grid"></div>
+              <p class="hint">Click a card to flip it.</p>
+            </article>
+
+            <!-- Quiz view -->
+            <article id="quiz-view" class="card result-card" hidden>
+              <div class="result-head">
+                <h3>Quiz</h3>
+                <span class="route-badge" data-route-badge></span>
+              </div>
+              <div class="quiz-progress">
+                <span id="quiz-score-line">Score: 0 / 0</span>
+                <div class="progress-track"><div id="quiz-progress-bar" class="progress-bar"></div></div>
+              </div>
+              <div id="quiz-list"></div>
+              <div id="quiz-final" class="quiz-final" hidden></div>
+              <button id="quiz-restart" class="btn btn-ghost" hidden>↻ Retake quiz</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== Library sidebar ===== -->
+        <aside class="sidebar">
+          <div class="card library-card">
+            <div class="card-head">
+              <h2>My Library</h2>
+              <span id="library-status" class="library-status">…</span>
+            </div>
+            <p class="library-note">
+              Sessions you generate are saved to Firestore under your anonymous
+              account, so you can reopen them any time.
+            </p>
+            <ul id="library-list" class="library-list"></ul>
+            <p id="library-empty" class="library-empty">No saved sessions yet.</p>
+          </div>
+
+          <div class="card about-card">
+            <h2>How hybrid routing works</h2>
+            <ul class="about-list">
+              <li><strong>Auto</strong> — short material (&lt; 1,500 characters) prefers the on-device Gemini Nano model: fast, private, offline-capable. Longer material goes to cloud Gemini for deeper reasoning.</li>
+              <li><strong>On-device</strong> — forces Gemini Nano on this device. If it is unavailable, the action reports it instead of silently switching.</li>
+              <li><strong>Cloud</strong> — always uses Gemini in the cloud via Firebase AI Logic.</li>
+              <li>The badge on every result is read from the SDK's own <em>inferenceSource</em> report — where the model actually ran, not where we hoped it would.</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          StudyLoop · Built with Firebase AI Logic hybrid inference (Gemini Nano on-device + Gemini in the cloud).
+          Your text is processed by the model route shown on each result; saved sessions live in your own Firebase project.
+        </p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
