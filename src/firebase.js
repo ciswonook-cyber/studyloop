@@ -49,8 +49,12 @@ if (!demoShell) {
         isTokenAutoRefreshEnabled: true,
       });
     } else {
+      // Fixed debug token (registered in Firebase console → App Check → Apps →
+      // Manage debug tokens). A fixed value keeps every deployment on the same
+      // registerable token; `true` would mint a random per-browser token that
+      // can never be registered in advance. Debug tokens are not secrets.
       // eslint-disable-next-line no-restricted-globals
-      self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = 'e90fa79a-38bf-441f-8a31-93e244a7127c';
       appCheck = initializeAppCheck(app, {
         provider: new ReCaptchaV3Provider('debug-token-placeholder-key'),
         isTokenAutoRefreshEnabled: true,
