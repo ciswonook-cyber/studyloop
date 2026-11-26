@@ -28,7 +28,7 @@ import { app, demoShell } from './firebase.js';
 export const ON_DEVICE_CHAR_LIMIT = 1500;
 
 /** Cloud model used for in-cloud inference. */
-export const CLOUD_MODEL = 'gemini-2.5-flash';
+export const CLOUD_MODEL = 'gemini-3.8-flash';
 
 export class DemoShellError extends Error {
   constructor() {

@@ -49,7 +49,7 @@ the model *actually* ran, not where the app hoped it would.
 - Vite + vanilla JavaScript (no framework)
 - `firebase` v13 web SDK — AI Logic (`firebase/ai`), Auth, Firestore, App Check
 - On-device: Gemini Nano via Chrome's built-in Prompt API (through the SDK)
-- Cloud: Gemini (`gemini-2.5-flash`) via the Gemini Developer API backend
+- Cloud: Gemini (`gemini-3.8-flash`) via the Gemini Developer API backend
 
 ## Quick start
 
