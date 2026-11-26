@@ -19,12 +19,12 @@
  * is pasted in, every feature uses the live Firebase SDK.
  */
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyB40ouBO9roBc1M_Rakm98g1ebdXZWwFNY',
+  authDomain: 'studyloop-289ff.firebaseapp.com',
+  projectId: 'studyloop-289ff',
+  storageBucket: 'studyloop-289ff.firebasestorage.app',
+  messagingSenderId: '350303389951',
+  appId: '1:350303389951:web:47017f9c700306514b24ca',
   // Optional: reCAPTCHA v3 site key for App Check. Placeholder = debug tokens.
   appCheckSiteKey: 'YOUR_RECAPTCHA_V3_SITE_KEY',
 };
