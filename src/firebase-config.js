@@ -2,14 +2,19 @@
  * Firebase project configuration for StudyLoop.
  *
  * ┌──────────────────────────────────────────────────────────────────────┐
- * │  ACTION REQUIRED — replace every "YOUR_…" value below with the web   │
- * │  config of YOUR Firebase project:                                    │
+ * │  This file ships wired to the StudyLoop demo project               │
+ * │  (studyloop-289ff) — the values below are that project's standard   │
+ * │  Firebase *web* config: client identifiers that are embedded in    │
+ * │  every deployed web bundle, not secrets. Access is controlled by   │
+ * │  Firestore security rules and App Check, not by hiding this object.│
  * │                                                                      │
- * │  Firebase console → Project settings → General → Your apps → Web app │
+ * │  To run StudyLoop against your OWN Firebase project instead,       │
+ * │  replace the values with your web config:                          │
+ * │  Firebase console → Project settings → General → Your apps → Web   │
  * │                                                                      │
- * │  Also fill in `appCheckSiteKey` with your reCAPTCHA v3 site key if   │
- * │  you registered one under App Check → Apps → Web. Leave it as the    │
- * │  placeholder to run with App Check *debug tokens* instead (the       │
+ * │  Also fill in `appCheckSiteKey` with your reCAPTCHA v3 site key if │
+ * │  you registered one under App Check → Apps → Web. Leave it as the  │
+ * │  placeholder to run with App Check *debug tokens* instead (the     │
  * │  rules for this hackathon accept debug tokens — see src/firebase.js).│
  * └──────────────────────────────────────────────────────────────────────┘
  *

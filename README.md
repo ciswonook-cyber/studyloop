@@ -2,6 +2,10 @@
 
 **Paste your notes. Get a summary, flashcards, and a quiz — generated on-device when the material is short, in the cloud when it's long.**
 
+**▶ Live demo: https://studyloop-289ff.web.app** — open it in Chrome, load the
+short sample and press **Summarize** to see the ⚡ on-device route badge, then
+load the long sample to see the ☁ cloud badge.
+
 StudyLoop is a web app built for **#BuildHybridAI 2026**. It turns any study
 material into three revision tools — a structured **summary**, a deck of
 **flashcards**, and a scored **multiple-choice quiz** — using **Firebase AI
@@ -59,16 +63,17 @@ npm run dev      # http://localhost:5173
 npm run build    # production build into dist/
 ```
 
-The app boots immediately in **demo shell** mode. To activate all features,
-wire it to your Firebase project (next section).
+The app boots immediately, connected to the StudyLoop demo project whose web
+config ships in `src/firebase-config.js`. To run it against your **own**
+Firebase project instead, follow the next section.
 
 ## Setup — connect your Firebase project
 
 1. **Create a project** at [console.firebase.google.com](https://console.firebase.google.com)
    (no billing plan required for the free tiers used here).
 2. **Add a Web app** (Project settings → General → Your apps → `</>`), then
-   copy its config object into [`src/firebase-config.js`](src/firebase-config.js),
-   replacing every `YOUR_…` value.
+   paste its config object into [`src/firebase-config.js`](src/firebase-config.js),
+   replacing the demo project's values that ship with this repo.
 3. **Enable Anonymous Auth**: Firebase console → Authentication → Sign-in
    method → **Anonymous** → Enable.
 4. **Create Firestore**: Firebase console → Firestore Database → Create
@@ -91,10 +96,12 @@ wire it to your Firebase project (next section).
    what the app's `GoogleAIBackend` talks to.
 6. **App Check** (required by AI Logic):
    - *Fast path (debug tokens, accepted for this hackathon):* leave
-     `appCheckSiteKey` as the placeholder in `firebase-config.js`. On first
-     run the SDK prints a debug token in the browser console — register it
-     under Firebase console → App Check → Apps → your web app → ⋮ → Manage
-     debug tokens.
+     `appCheckSiteKey` as the placeholder in `firebase-config.js`. The app
+     then uses a fixed App Check debug token (set in `src/firebase.js`) —
+     already registered for the demo project, so the live demo just works.
+     For your own project, register that same token under Firebase console →
+     App Check → Apps → your web app → ⋮ → Manage debug tokens. (Debug
+     tokens are not secrets; production deployments should use reCAPTCHA v3.)
    - *Production path:* register the web app with the **reCAPTCHA v3**
      provider in App Check, then paste the site key into
      `appCheckSiteKey` in `firebase-config.js`.
